@@ -1,0 +1,64 @@
+---
+title: How AfriNorm works
+description: The architecture of the AfriNorm diacritic restoration framework, a byte-level ByT5 model, shared training and decoding code, skeleton projection and the evaluation harness, and where a new language plugs in.
+sidebar:
+  label: How it works
+  order: 2
+---
+
+import ArchitectureDiagram from '../../../components/ArchitectureDiagram.astro';
+
+AfriNorm is one shared pipeline with a thin, swappable layer per language. Adding a language
+touches only that layer.
+
+<ArchitectureDiagram />
+
+## The parts
+
+**Per language (you write this).** A YAML config in `configs/languages/` and a data loader that
+returns pairs of unmarked and marked text. The AfriADR loader covers the five benchmark
+languages; the MAFAND-MT loader makes pairs from clean text by stripping the marks.
+
+**Training (`afrinorm.models.byt5.train_byt5`).** Fine-tunes
+[ByT5-small](https://huggingface.co/google/byt5-small), which reads raw bytes rather than a
+fixed vocabulary, so there is no per-language tokenizer to build. After each epoch it generates
+real output on the validation set and keeps the checkpoint with the lowest character error rate.
+Picking by loss instead gave worse models, because most bytes are easy and only the marks are
+hard.
+
+**Decoding (`generate_predictions`).** Turns input lines into output lines. Skeleton projection
+then forces every base letter back to what was typed, so the model can only change marks.
+
+**Evaluation (`afrinorm.eval.metrics.evaluate_all`).** Scores any list of outputs against
+references, whether they came from AfriNorm, a baseline or an LLM. It is independent of the model
+code.
+
+**Results.** Every reported number is a JSON file in `results/`, with a README saying which
+file backs which claim.
+
+## Design choices, and why
+
+| Choice | Why | Alternative considered |
+|---|---|---|
+| Byte-level model (ByT5) | No tokenizer per language; marks are just bytes | Subword models need a vocabulary that covers every marked form |
+| Skeleton projection | Guarantees no base letter changes, so DER stays clean | Trusting the model, which rewrote letters in an early version |
+| Checkpoint picked by CER | Tracks real output quality | Validation loss, which diverged from quality |
+| Harness separate from model | Any system can be scored the same way | Per-paper scoring scripts, which made past results hard to compare |
+| No `no_repeat_ngram` guard in decoding | Real sentences repeat byte patterns, and the guard blocked correct output | Keeping it to stop looping; removing it lowered DER by 55 to 82% |
+
+## Where it runs
+
+Training ran on a single GPU of a shared server, and earlier on Kaggle T4 GPUs. The scoring
+harness and the tests run on any laptop, no GPU needed.
+
+## Reading the code
+
+| Path | What it is |
+|---|---|
+| `src/afrinorm/data/` | Loaders and the config validator |
+| `src/afrinorm/models/byt5.py` | Training, decoding, skeleton projection |
+| `src/afrinorm/eval/metrics.py` | The evaluation harness |
+| `src/afrinorm/eval/complexity.py` | Diacritic-complexity measures |
+| `src/afrinorm/cli.py` | The `afrinorm` command |
+| `scripts/` | Training and analysis entry points |
+| `tests/` | `pytest`, no GPU or network needed |

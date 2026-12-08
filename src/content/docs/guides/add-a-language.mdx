@@ -1,0 +1,81 @@
+---
+title: Add a language to AfriNorm
+description: Extend diacritic restoration to a new African language with a config file, a data loader and a run script, without writing model code.
+sidebar:
+  label: Add a language
+  order: 1
+---
+
+import OsTabs from '../../../components/OsTabs.astro';
+
+A new language needs a config file, a data loader and a run script. No new model code, and no
+change to the shared training, decoding or scoring code. Ewe was added this way.
+
+:::tip[Check your corpus first]
+Bambara and Twi looked usable but their text carries almost no marks, so there was nothing to
+learn. [Check your corpus](../check-your-corpus/) before you spend GPU time.
+:::
+
+## What you need
+
+Sentences in your language with their correct diacritics. Clean, correctly marked text is
+enough: your loader can make the unmarked input by stripping the marks.
+
+## 1. Copy the template
+
+<OsTabs
+  unix={String.raw`
+cp configs/languages/TEMPLATE.yaml configs/languages/<iso_code>.yaml
+`}
+  powershell={String.raw`
+Copy-Item configs\languages\TEMPLATE.yaml configs\languages\<iso_code>.yaml
+`}
+  cmd={String.raw`
+copy configs\languages\TEMPLATE.yaml configs\languages\<iso_code>.yaml
+`}
+/>
+
+Fill in `language`, `iso_code`, `script` and `source_corpus`.
+
+## 2. Derive the marks from your data
+
+Don't guess the list of marks. Read it from the data:
+
+```python
+from afrinorm.eval.metrics import diacritic_marks_in_use
+marks = diacritic_marks_in_use([ex.target for ex in your_examples])
+```
+
+Paste the result into `diacritic_inventory`.
+
+## 3. Write a loader
+
+Provide `load_split(lang, split) -> list[AfriADRExample]`, returning pairs of unmarked `text`
+and marked `target`. If your corpus is already clean text, `afrinorm/data/mafand_mt.py` shows
+how to strip the marks to make the pairs.
+
+## 4. Validate the config
+
+```python
+from afrinorm.data.config import load_language_config
+load_language_config("configs/languages/<iso_code>.yaml")
+```
+
+It raises a specific `LanguageConfigError` on anything malformed.
+
+## 5. Train
+
+Write a short run script that loads your splits and calls the shared training code.
+`scripts/train_ext_server.py` does this for Ewe, Bambara and Twi.
+
+:::note
+`afrinorm restore` and `scripts/train_byt5.py` accept only the five AfriADR codes today. For a
+new language, call the Python functions directly. The run scripts don't read the config files
+yet; that is planned.
+:::
+
+## Share it back
+
+Want your language in the project? Open a
+[new-language issue](https://github.com/atwine/afrinorm/issues/new?template=new_language.md)
+or a pull request. See [Contributing](../../about/contributing/).

@@ -1,0 +1,77 @@
+---
+title: Train a diacritic restoration model
+description: Fine-tune a ByT5 model to restore diacritics for Yorùbá, Igbo, Wolof, Fon or Ghomálá' with one command on macOS, Linux or Windows.
+sidebar:
+  label: Train a model
+  order: 2
+---
+
+import OsTabs from '../../../components/OsTabs.astro';
+
+There is no published model yet, so you train one first. A full run takes minutes to an hour on
+one GPU. Run this inside the `afrinorm` folder with your environment active
+([Install](../install/)).
+
+<OsTabs
+  unix={String.raw`
+python scripts/train_byt5.py --lang yor --epochs 5
+`}
+  powershell={String.raw`
+$env:PYTHONUTF8 = "1"
+python scripts\train_byt5.py --lang yor --epochs 5
+`}
+  cmd={String.raw`
+set PYTHONUTF8=1
+python scripts\train_byt5.py --lang yor --epochs 5
+`}
+/>
+
+This downloads the [AfriADR](https://huggingface.co/datasets/masakhane/AfriADR) data the first
+time, keeps the checkpoint with the lowest character error rate on the validation set, saves it
+to `outputs/yor/final`, and prints its scores on the test set.
+
+Language codes: `bbj` (Ghomálá'), `fon` (Fon), `ibo` (Igbo), `wol` (Wolof), `yor` (Yorùbá).
+
+## Try it first without a GPU
+
+A tiny run that proves everything is wired up. It finishes in a few minutes on any laptop; the
+scores it prints mean nothing.
+
+<OsTabs
+  unix={String.raw`
+python scripts/train_byt5.py --lang yor --max-train-samples 4 --max-eval-samples 4 --max-test-samples 4 --epochs 1
+`}
+  powershell={String.raw`
+python scripts\train_byt5.py --lang yor --max-train-samples 4 --max-eval-samples 4 --max-test-samples 4 --epochs 1
+`}
+  cmd={String.raw`
+python scripts\train_byt5.py --lang yor --max-train-samples 4 --max-eval-samples 4 --max-test-samples 4 --epochs 1
+`}
+/>
+
+## Useful options
+
+| Option | What it does |
+|---|---|
+| `--epochs` | Training passes over the data. The published results used 5. |
+| `--select-by` | Which validation score picks the saved checkpoint: `cer` (default, as published), `der`, or `loss`. |
+| `--seed` | Random seed. The published results average seeds 42 to 46. |
+
+All options: [CLI reference](../../reference/cli/).
+
+## From Python
+
+The same on every system:
+
+```python
+from afrinorm.data.afriadr import load_split
+from afrinorm.models.byt5 import TrainConfig, train_byt5
+
+train = load_split("yor", "train")
+val = load_split("yor", "validation")
+config = TrainConfig(lang="yor", output_dir="outputs", num_train_epochs=5,
+                     metric_for_best_model="cer")
+model, tokenizer, checkpoint_dir = train_byt5(config, train, val)
+```
+
+Next: [restore text](../restore/).

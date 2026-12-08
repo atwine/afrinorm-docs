@@ -1,0 +1,30 @@
+---
+// One command, shown for each operating system. Every OsTabs block shares the
+// "os" key, so picking Windows once switches every block on every page.
+// Pass the commands with String.raw`...` in MDX so Windows backslashes survive.
+import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
+
+interface Props {
+  unix: string;
+  powershell: string;
+  cmd?: string;
+}
+
+const { unix, powershell, cmd } = Astro.props;
+---
+
+<Tabs syncKey="os">
+  <TabItem label="macOS / Linux">
+    <Code code={unix.trim()} lang="bash" />
+  </TabItem>
+  <TabItem label="Windows (PowerShell)">
+    <Code code={powershell.trim()} lang="powershell" />
+  </TabItem>
+  {
+    cmd && (
+      <TabItem label="Windows (Command Prompt)">
+        <Code code={cmd.trim()} lang="bat" />
+      </TabItem>
+    )
+  }
+</Tabs>

@@ -1,0 +1,36 @@
+---
+title: AfriNorm for researchers
+description: Evaluation protocol, benchmark, baselines and the trial history behind AfriNorm's diacritic restoration results, plus the paper status and citation.
+sidebar:
+  label: For researchers
+  order: 3
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+AfriNorm was built as a research system with every number traceable to a committed file. The
+paper is under review and will be published soon; this section gives the protocol, the results
+and what happened along the way.
+
+## Evaluation protocol in brief
+
+- **Benchmark:** [AfriADR](https://huggingface.co/datasets/masakhane/AfriADR), five languages,
+  its own train, validation and test splits.
+- **Model:** ByT5-small, 5 epochs, checkpoint chosen by validation CER.
+- **Seeds:** five per language (42 to 46); results are mean ± standard deviation.
+- **Metrics:** DER as the headline, with CER, WER, BLEU, chrF, diacritic precision, recall and F1,
+  and a skeleton-violation sanity check. See [Metrics](../../reference/metrics/).
+- **Baselines:** BiLSTM-CRF (three seeds) and a zero-shot Llama 3.3 70B.
+- **Harness check:** rescoring a published Yorùbá model reproduced its WER, word-level DER, BLEU
+  and chrF within 10%.
+
+## Main limitation
+
+All test inputs were made by removing diacritics automatically. Naturally written text, which
+is often partly marked and mixed with other languages, has not been tested yet.
+
+<CardGrid>
+  <LinkCard title="Results" description="Per-language scores, baselines, the joint model and Ewe." href="../../reference/results/" />
+  <LinkCard title="Trials and what we learned" description="The bugs, fixes and dead ends behind the final numbers." href="../../research/trials/" />
+  <LinkCard title="Cite AfriNorm" description="The paper under review, and how to cite it now." href="../../about/citing/" />
+</CardGrid>

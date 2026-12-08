@@ -1,0 +1,134 @@
+/* Design A, "Logo colours": white ground, the logo's deep green, and its gold
+   used only where a diacritic mark is being shown. Noto Sans because it draws
+   stacked marks (ọ́, ẹ̀) correctly; some fonts swap letters at large sizes. */
+
+:root {
+  --sl-font: 'Noto Sans Variable', 'Noto Sans', system-ui, sans-serif;
+  --sl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --afn-gold: #f2c94c;
+}
+
+/* Light theme */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e8f2ed;
+  --sl-color-accent: #1f7a4d;
+  --sl-color-accent-high: #0f4c3a;
+  --sl-color-white: #0f2a22;
+  --sl-color-gray-1: #1d332c;
+  --sl-color-gray-2: #3c4a45;
+  --sl-color-gray-3: #5b6a64;
+  --sl-color-gray-4: #8a9892;
+  --sl-color-gray-5: #cbd6d1;
+  --sl-color-gray-6: #e6ece9;
+  --sl-color-gray-7: #f6f8f7;
+  --sl-color-black: #ffffff;
+}
+
+/* Dark theme, kept for people who prefer it */
+:root {
+  --sl-color-accent-low: #0c3226;
+  --sl-color-accent: #3fae7a;
+  --sl-color-accent-high: #bfe3d0;
+}
+
+.sl-markdown-content code:not(:where(.not-content *)) {
+  color: var(--sl-color-accent-high);
+}
+
+/* Home page: before/after card */
+.afn-ba {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--sl-color-gray-6);
+  border-radius: 1rem;
+  overflow: hidden;
+  min-width: 20rem;
+  text-align: start;
+}
+.afn-ba__row { padding: 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.afn-ba__row--in { background: var(--sl-color-gray-7); }
+.afn-ba__row--out { background: #0f4c3a; }
+.afn-ba__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7a74;
+}
+.afn-ba__row--out .afn-ba__label { color: #a9cdbb; }
+.afn-ba__text { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.35; color: #5c6a65; }
+.afn-ba__row--out .afn-ba__text { color: #ffffff; }
+.afn-ba__row--out .afn-mark { color: var(--afn-gold); }
+.afn-ba__cmd { font-family: var(--sl-font-mono); font-size: 0.8rem; color: #a9cdbb; }
+
+/* Home page: scores strip */
+.afn-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  align-items: baseline;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--sl-color-gray-7);
+}
+.afn-scores__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sl-color-gray-3);
+}
+.afn-scores span.afn-num { font-family: var(--sl-font-mono); font-size: 0.9rem; color: var(--sl-color-accent); }
+
+/* Diagrams (src/components/*Diagram.astro). Colours come from the theme so
+   they work in light and dark mode. */
+.afn-fig { margin: 2rem 0; }
+.afn-fig svg { width: 100%; height: auto; display: block; }
+.afn-fig figcaption { margin-top: 0.5rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+.afn-fig__box rect { fill: var(--sl-color-gray-7); stroke: var(--sl-color-gray-5); stroke-width: 1.5; }
+.afn-fig__box--accent rect { fill: var(--sl-color-accent-high); stroke: none; }
+.afn-fig__box--gold rect { fill: #fff9e6; stroke: var(--afn-gold); stroke-width: 2; }
+.afn-fig__box--dashed rect { fill: none; stroke-dasharray: 6 5; }
+.afn-fig text { text-anchor: middle; font-family: var(--sl-font); fill: var(--sl-color-white); }
+.afn-fig__heading { font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--sl-color-gray-3) !important; }
+.afn-fig__label { font-size: 18px; font-weight: 700; }
+.afn-fig__small { font-size: 14px; fill: var(--sl-color-gray-2) !important; }
+.afn-fig__small--accent { fill: var(--sl-color-accent) !important; font-weight: 700; }
+.afn-fig__label--inv, .afn-fig__small--inv { fill: var(--sl-color-black) !important; }
+.afn-fig__code { font-family: var(--sl-font-mono) !important; font-size: 13px; fill: var(--sl-color-accent) !important; }
+.afn-fig__sample { font-size: 20px; }
+.afn-fig__sample--marked { fill: var(--sl-color-accent-high) !important; font-weight: 600; }
+.afn-fig__note { font-size: 14px; fill: var(--sl-color-gray-3) !important; }
+.afn-fig__line { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 2; }
+.afn-fig__arrowhead { fill: var(--sl-color-gray-4); }
+:root[data-theme='dark'] .afn-fig__box--gold rect { fill: #2a2410; }
+
+/* Cards: one green accent instead of Starlight's rotating colours, and three
+   cards across on wide screens (design A's "three paths" row). */
+.card-grid .card {
+  --sl-card-border: var(--sl-color-accent) !important;
+  --sl-card-bg: var(--sl-color-accent-low) !important;
+}
+@media (min-width: 72rem) {
+  .card-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.afn-fig__heading--left { text-anchor: start !important; }
+
+/* Layout: a narrow "On this page" panel so the reading column gets the space
+   (requested 2026-12-08). Starlight would otherwise give the right panel half
+   of all spare width. */
+:root { --sl-content-width: 64rem; }
+@media (min-width: 72rem) {
+  .right-sidebar-container { width: 16rem !important; flex-shrink: 0; }
+  .right-sidebar { width: 16rem; }
+}
+/* Diagrams stay a comfortable size in the wider column. */
+.afn-fig svg { max-width: 760px; margin-inline: auto; }
+@media (min-width: 72rem) {
+  .right-sidebar starlight-toc { display: block; width: 100%; max-width: 100%; }
+  .right-sidebar starlight-toc a { overflow-wrap: anywhere; }
+}
+@media (min-width: 72rem) {
+  /* Starlight sizes this from the default sidebar width; follow our panel instead. */
+  .right-sidebar-panel .sl-container { width: auto !important; max-width: 100%; }
+}
