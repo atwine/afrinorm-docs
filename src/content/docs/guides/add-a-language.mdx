@@ -25,17 +25,19 @@ enough: your loader can make the unmarked input by stripping the marks.
 
 <OsTabs
   unix={String.raw`
-cp configs/languages/TEMPLATE.yaml configs/languages/<iso_code>.yaml
+cp configs/languages/TEMPLATE.yaml configs/languages/xyz.yaml
 `}
   powershell={String.raw`
-Copy-Item configs\languages\TEMPLATE.yaml configs\languages\<iso_code>.yaml
+Copy-Item configs\languages\TEMPLATE.yaml configs\languages\xyz.yaml
 `}
   cmd={String.raw`
-copy configs\languages\TEMPLATE.yaml configs\languages\<iso_code>.yaml
+copy configs\languages\TEMPLATE.yaml configs\languages\xyz.yaml
 `}
 />
 
-Fill in `language`, `iso_code`, `script` and `source_corpus`.
+Replace `xyz` with your language's ISO 639-3 code. Fill in `language`, `iso_code`, `script` and
+`source_corpus`, which must be one of `afriadr`, `mafand_mt`, `bloom_library`,
+`african_storybook` or `custom`.
 
 ## 2. Derive the marks from your data
 
@@ -51,17 +53,18 @@ Paste the result into `diacritic_inventory`.
 ## 3. Write a loader
 
 Provide `load_split(lang, split) -> list[AfriADRExample]`, returning pairs of unmarked `text`
-and marked `target`. If your corpus is already clean text, `afrinorm/data/mafand_mt.py` shows
+and marked `target`. If your corpus is already clean text, `src/afrinorm/data/mafand_mt.py` shows
 how to strip the marks to make the pairs.
 
 ## 4. Validate the config
 
 ```python
 from afrinorm.data.config import load_language_config
-load_language_config("configs/languages/<iso_code>.yaml")
+load_language_config("configs/languages/xyz.yaml")
 ```
 
-It raises a specific `LanguageConfigError` on anything malformed.
+It raises a `LanguageConfigError` for common mistakes, such as a missing field or an unknown
+`source_corpus`. It doesn't check that the language name or code are real.
 
 ## 5. Train
 

@@ -6,8 +6,8 @@ sidebar:
   order: 3
 ---
 
-ByT5-small fine-tuned on the [AfriADR](https://huggingface.co/datasets/masakhane/AfriADR) test
-sets, mean ± standard deviation over five seeds (42 to 46). Every seed ranks the languages in the
+ByT5-small trained on the [AfriADR](https://huggingface.co/datasets/masakhane/AfriADR) training
+sets and scored on its test sets, mean ± standard deviation over five seeds (42 to 46). Every seed ranks the languages in the
 same order. Every number comes from a committed file in the repository's `results/` folder.
 
 | Language | DER ↓ | CER ↓ | Diacritic F1 ↑ | Train sentences |
@@ -22,7 +22,7 @@ same order. Every number comes from a committed file in the repository's `result
 
 DER, lower is better.
 
-| Language | AfriNorm (5 seeds) | One joint model (3 seeds) | BiLSTM-CRF (3 seeds) | Zero-shot Llama 3.3 70B |
+| Language | AfriNorm (5 seeds) | One joint model (3 seeds, 42 to 44) | BiLSTM-CRF (3 seeds) | Zero-shot Llama 3.3 70B |
 |---|---:|---:|---:|---:|
 | Igbo | 0.0602 | 0.0572 | 0.0789 | 0.543 |
 | Wolof | 0.0866 | 0.0729 | 0.124 | 0.843 |
@@ -35,8 +35,10 @@ letters often (see [metrics](../metrics/)), which inflates its DER.
 
 ## One model for all five languages
 
-A single joint model trained on all five languages had a lower DER than the separate models on
-every language, in 14 of 15 language-seed pairs (mean change −5.1%, seeds 42 to 44). Its training
+A single joint model trained on all five languages had a lower DER than separate models trained
+with the same seeds (42 to 44) on every language, in 14 of 15 language-seed pairs (mean change
+−5.1%). With only three seeds, the seed-level test can't reach significance (p = 0.25), so read
+this as consistent rather than proven. Its training
 code is on the `gpu-runs` branch and will be merged before release.
 
 ## A larger model

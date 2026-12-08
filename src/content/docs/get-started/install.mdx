@@ -90,8 +90,8 @@ pip install -e ".[dev]"
 
 ## Windows: one more setting
 
-Windows terminals can't print diacritics by default, and AfriNorm's scripts crash when they
-try. Set this in each new terminal before running them:
+Windows terminals don't use UTF-8 by default, so AfriNorm's scripts can crash or show garbled
+marks. Set this in each new terminal before running them:
 
 <OsTabs
   unix={String.raw`
@@ -99,9 +99,11 @@ try. Set this in each new terminal before running them:
 `}
   powershell={String.raw`
 $env:PYTHONUTF8 = "1"
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
 `}
   cmd={String.raw`
 set PYTHONUTF8=1
+chcp 65001 >nul
 `}
 />
 

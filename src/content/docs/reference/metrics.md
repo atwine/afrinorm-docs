@@ -6,8 +6,9 @@ sidebar:
   order: 1
 ---
 
-`evaluate_all(references, hypotheses)` returns every score below. Text is Unicode-normalized
-before comparison, so the same letter typed in two different ways counts as equal.
+`evaluate_all(references, hypotheses)` returns every score below. CER, WER and the diacritic
+scores normalize Unicode first, so the same letter typed in two different ways counts as equal.
+BLEU and chrF compare the text as given.
 
 | Key | What it measures | Better |
 |---|---|---|

@@ -28,7 +28,7 @@ with no retraining:
 
 Most bytes in a sentence are base letters that are always right; only the marks are hard. So
 validation loss can look fine while restoration quality stalls. Switching checkpoint selection to
-validation CER helped most where data was thin. On Ewe (seed 42), DER went from 0.870 (5 epochs,
+validation CER helped on Ewe, the one language where the two were compared directly (seed 42): DER went from 0.870 (5 epochs,
 picked by loss) to 0.761 (picked by CER) to 0.634 (10 epochs, picked by CER).
 
 ## 3. Force base letters back
@@ -41,7 +41,7 @@ change marks.
 
 Bambara and Twi have MAFAND-MT text, but almost none of it carries marks: 0.0% of Bambara test
 sentences and 0.1% of Twi. There was nothing to learn or score. Ewe, at 51.1% marked training
-sentences, trained well. See [Check your corpus](../../guides/check-your-corpus/).
+sentences, could be trained, though its DER (0.645) is still high. See [Check your corpus](../../guides/check-your-corpus/).
 
 ## 5. Seeds matter, and so does reporting them
 
@@ -52,6 +52,6 @@ give unstable single numbers.
 ## Still open
 
 - Testing on naturally written text, rather than text with marks removed by a computer.
-- A hand check of "errors". In Czech, a similar study found many flagged errors were acceptable
-  variants or fixes of flaws in the reference (Náplava et al., 2021).
+- A hand check of "errors" by native speakers: some flagged errors may be acceptable variants,
+  or fixes of flaws in the reference text.
 - Published models on Hugging Face and a `pip install` release.

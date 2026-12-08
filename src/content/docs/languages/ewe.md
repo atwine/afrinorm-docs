@@ -13,8 +13,9 @@ sidebar:
 | Diacritic error rate | 0.645 ± 0.075 (three seeds, 10 epochs), down from 1.0 |
 | CER / diacritic F1 | 0.0098 / 0.442 |
 
-Ewe is the proof that the recipe works: it was added with a config file, a loader and a run
-script, with no change to the shared training, decoding or scoring code.
+Ewe shows the recipe runs on a new language: it was added with a config file, a loader and a run
+script, with no change to the shared training, decoding or scoring code. Its accuracy is still
+low: about two in three marked letters are wrong.
 
 ## Use it
 

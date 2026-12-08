@@ -25,11 +25,13 @@ afrinorm restore --lang ibo input.txt --checkpoint outputs/ibo/final
 `}
   powershell={String.raw`
 $env:PYTHONUTF8 = "1"
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
 python scripts\train_byt5.py --lang ibo --epochs 5
 afrinorm restore --lang ibo input.txt --checkpoint outputs\ibo\final
 `}
   cmd={String.raw`
 set PYTHONUTF8=1
+chcp 65001 >nul
 python scripts\train_byt5.py --lang ibo --epochs 5
 afrinorm restore --lang ibo input.txt --checkpoint outputs\ibo\final
 `}

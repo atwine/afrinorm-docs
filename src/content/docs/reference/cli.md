@@ -38,6 +38,7 @@ python scripts/train_byt5.py --lang LANG [options]
 | `--seed` | 42 | Random seed. |
 | `--output-dir` | `outputs` | The model is saved to `<output-dir>/<lang>/final`. |
 | `--model-name` | `google/byt5-small` | The base model to fine-tune. |
+| `--max-length` | 512 | Longest input and output, in bytes (one is reserved, so 511 bytes of text). |
 | `--learning-rate` | 5e-4 | Learning rate. |
 | `--train-batch-size` / `--eval-batch-size` | 8 / 16 | Batch sizes. |
 | `--max-train-samples`, `--max-eval-samples`, `--max-test-samples` | all | Caps for quick test runs. |

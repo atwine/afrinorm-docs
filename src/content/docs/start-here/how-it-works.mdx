@@ -8,8 +8,8 @@ sidebar:
 
 import ArchitectureDiagram from '../../../components/ArchitectureDiagram.astro';
 
-AfriNorm is one shared pipeline with a thin, swappable layer per language. Adding a language
-touches only that layer.
+AfriNorm is one shared pipeline with a thin layer per language. Adding a language means a
+config, a loader and a short run script; the shared code doesn't change.
 
 <ArchitectureDiagram />
 
@@ -21,10 +21,12 @@ languages; the MAFAND-MT loader makes pairs from clean text by stripping the mar
 
 **Training (`afrinorm.models.byt5.train_byt5`).** Fine-tunes
 [ByT5-small](https://huggingface.co/google/byt5-small), which reads raw bytes rather than a
-fixed vocabulary, so there is no per-language tokenizer to build. After each epoch it generates
-real output on the validation set and keeps the checkpoint with the lowest character error rate.
-Picking by loss instead gave worse models, because most bytes are easy and only the marks are
-hard.
+fixed vocabulary, so there is no per-language tokenizer to build. With
+`metric_for_best_model="cer"`, which `scripts/train_byt5.py` sets for you, it generates real
+output on the validation set after each epoch and keeps the checkpoint with the lowest character
+error rate. Called directly, `train_byt5()` still defaults to validation loss. Loss can mislead
+here because most bytes are easy and only the marks are hard; on Ewe (one seed) picking by loss
+gave DER 0.870 against 0.761 by CER.
 
 **Decoding (`generate_predictions`).** Turns input lines into output lines. Skeleton projection
 then forces every base letter back to what was typed, so the model can only change marks.
@@ -42,7 +44,7 @@ file backs which claim.
 |---|---|---|
 | Byte-level model (ByT5) | No tokenizer per language; marks are just bytes | Subword models need a vocabulary that covers every marked form |
 | Skeleton projection | Guarantees no base letter changes, so DER stays clean | Trusting the model, which rewrote letters in an early version |
-| Checkpoint picked by CER | Tracks real output quality | Validation loss, which diverged from quality |
+| Checkpoint picked by CER | Tracks real output quality | Validation loss, which was worse on Ewe |
 | Harness separate from model | Any system can be scored the same way | Per-paper scoring scripts, which made past results hard to compare |
 | No `no_repeat_ngram` guard in decoding | Real sentences repeat byte patterns, and the guard blocked correct output | Keeping it to stop looping; removing it lowered DER by 55 to 82% |
 

@@ -25,6 +25,8 @@ AfriNorm takes text typed without marks and puts them back.
 
 <PipelineDiagram />
 
+The example is an illustration of the kind of change AfriNorm makes.
+
 ## What you need
 
 - A computer with Python 3.11 or newer. Training is much faster with a graphics card (GPU).
@@ -49,8 +51,8 @@ AfriNorm takes text typed without marks and puts them back.
 |---|---|---|
 | A warning that no checkpoint was given, and odd output | You ran `restore` before training a model | Train first, then pass `--checkpoint outputs/<lang>/final` |
 | "Unsupported language code" | The command only knows `yor`, `ibo`, `wol`, `fon`, `bbj` today | Check the spelling of the code. Other languages need [the Python route](../../guides/add-a-language/) |
-| Garbled characters in the terminal on Windows | The console can't show the marks | Run `set PYTHONUTF8=1` (Command Prompt) or `$env:PYTHONUTF8=1` (PowerShell) first |
-| A very long sentence comes back cut short | Inputs are cut at 511 bytes | Split long sentences. See [Long sentences](../../guides/long-sentences/) |
+| Garbled characters on Windows | The terminal isn't using UTF-8 | Use the Windows tab of each command: it sets UTF-8 first. See [Install](../../get-started/install/#windows-one-more-setting) |
+| The end of a very long sentence has no marks | The model reads only the first 511 bytes; the rest comes back exactly as typed | Split long sentences. See [Long sentences](../../guides/long-sentences/) |
 | Some marks are wrong | No model is perfect: about 1 in 17 marked letters is wrong for Igbo, about 1 in 3 for Fon | Have a speaker check important text |
 
 :::caution[What has not been tested yet]

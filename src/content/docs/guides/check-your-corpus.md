@@ -24,7 +24,8 @@ print(f"{marked:.1%} of sentences carry at least one mark")
 | Bambara | 3,013 | 0.2% | 0.0% |
 | Twi | 3,337 | 3.1% | 0.1% |
 
-Ewe trained well. Bambara and Twi could not be extended from this corpus: their test sets carry
+Ewe could be trained and scored (DER 0.645, still far behind the AfriADR languages). Bambara and
+Twi could not be extended from this corpus: their test sets carry
 no mark and one mark respectively. That is a finding about where the data comes from, not a bug
 in the model.
 
