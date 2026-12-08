@@ -25,9 +25,9 @@ DOI and full reference. Until then, cite it as below.
 @unpublished{afrinorm2026,
   title  = {AfriNorm: An Open, Extensible System for Diacritic Restoration
             in African Languages},
-  author = {Atwine, Mugume Twinamatsiko and Lawrence, Muwonge and Timothy, Kintu and
-            Muwonge, Khalifan and Galiwango, Ronald and Kebirungi, Grace and
-            Jjingo, Daudi},
+  author = {{Mugume Twinamatsiko Atwine} and {Muwonge Lawrence} and {Kintu Timothy} and
+            {Khalifan Muwonge} and {Ronald Galiwango} and {Grace Kebirungi} and
+            {Daudi Jjingo}},
   year   = {2026},
   note   = {Under review. Code: https://github.com/atwine/afrinorm}
 }
