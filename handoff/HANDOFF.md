@@ -5,6 +5,28 @@ new entry at the top at the end of any session that made progress.
 
 ---
 
+## 2026-12-08 (2): Claude (Claude Code): the site is live; repo moved
+
+**Live:** https://atwine.github.io/afrinorm-docs/. The user merged PR #1; GitHub Pages publishes
+from GitHub Actions on every push to `main`. Checked after the merge: publish, tests and security
+scans all passed on `main`; all 25 sitemap pages return 200; search works on the live site (a
+search for "Yoruba tone marks" finds the Yorùbá page even without the marks).
+
+**New location:** `D:\GitHub Repos\AfriNorm\afrinorm-docs`, beside the code repository
+`D:\GitHub Repos\AfriNorm\afrinorm` and its worktrees. Moved at the user's request.
+
+**Decisions since entry 1.**
+- No visitor analytics. GoatCounter (hosted or self-hosted) was considered and dropped; the user
+  follows GitHub's own numbers for the AfriNorm repository.
+
+**Still open.**
+- Author list for the citation (see entry 1).
+- Whether to skip the full security audit for this static site.
+- When the paper is published: journal, DOI and full reference in `about/citing.md`.
+
+**Workflow.** `main` changes only through pull requests from `development`. This entry is on
+`development` and reaches `main` with the next pull request.
+
 ## 2026-12-08 (1): Claude (Claude Code): the site is built; first pull request open
 
 **Branch:** `development`, in PR #1 into `main` (https://github.com/atwine/afrinorm-docs/pull/1).
