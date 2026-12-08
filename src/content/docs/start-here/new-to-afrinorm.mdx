@@ -1,0 +1,67 @@
+---
+title: New to AfriNorm? Start here
+description: A plain-language introduction to diacritic restoration and AfriNorm, with examples and the common ways things go wrong. No machine-learning background needed.
+sidebar:
+  label: New to AfriNorm
+  order: 1
+---
+
+import PipelineDiagram from '../../../components/PipelineDiagram.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+## What are diacritics, and why do they matter?
+
+Diacritics are the small marks above or below letters: the accents in `á` and `à`, the dot under
+`ọ`. In languages like Yorùbá, Igbo and Fon they are not decoration. They show tone and vowel
+quality, and they tell apart words that would otherwise be spelled the same.
+
+Most people type these languages on ordinary keyboards, so the marks get left out. A person can
+often guess the meaning from context. Computer tools mostly can't: translation, text-to-speech
+and search all work worse on unmarked text.
+
+## What AfriNorm does
+
+AfriNorm takes text typed without marks and puts them back.
+
+<PipelineDiagram />
+
+The example is an illustration of the kind of change AfriNorm makes.
+
+## What you need
+
+- A computer with Python 3.11 or newer. Training is much faster with a graphics card (GPU).
+- Comfort running a few commands in a terminal. You don't need to write code.
+- Your text, saved as a plain `.txt` file with one sentence per line.
+
+## Your first restoration
+
+<Steps>
+
+1. [Install AfriNorm](../../get-started/install/). This takes a few minutes.
+2. [Train a model](../../get-started/train/) for your language with one command. There is no
+   ready-made model to download yet.
+3. [Restore your text](../../get-started/restore/) with one more command. The restored lines are
+   printed out, in the same order as your file.
+
+</Steps>
+
+## Where it can go wrong
+
+| What you see | Likely cause | What to do |
+|---|---|---|
+| A warning that no checkpoint was given, and odd output | You ran `restore` before training a model | Train first, then pass `--checkpoint outputs/<lang>/final` |
+| "Unsupported language code" | The command only knows `yor`, `ibo`, `wol`, `fon`, `bbj` today | Check the spelling of the code. Other languages need [the Python route](../../guides/add-a-language/) |
+| Garbled characters on Windows | The terminal isn't using UTF-8 | Use the Windows tab of each command: it sets UTF-8 first. See [Install](../../get-started/install/#windows-one-more-setting) |
+| The end of a very long sentence has no marks | The model reads only the first 511 bytes; the rest comes back exactly as typed | Split long sentences. See [Long sentences](../../guides/long-sentences/) |
+| Some marks are wrong | No model is perfect: about 1 in 17 marked letters is wrong for Igbo, about 1 in 3 for Fon | Have a speaker check important text |
+
+:::caution[What has not been tested yet]
+The published scores come from text whose marks were removed by a computer. Real typing is
+messier: some marks present, others missing, typos, and mixed languages. AfriNorm hasn't yet
+been checked on text like that, so treat its output as a strong first draft.
+:::
+
+## Where to next
+
+- Want to know how it works inside? [How it works](../how-it-works/).
+- Doing research? [For researchers](../for-researchers/).

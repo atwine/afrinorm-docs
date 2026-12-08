@@ -1,0 +1,110 @@
+---
+title: Install AfriNorm
+description: Install the AfriNorm diacritic restoration toolkit on macOS, Linux or Windows, for Python 3.11+, with GPU or CPU-only PyTorch.
+sidebar:
+  label: Install
+  order: 1
+---
+
+import OsTabs from '../../../components/OsTabs.astro';
+
+AfriNorm is a Python package. You need [Python 3.11 or newer](https://www.python.org/downloads/)
+and [Git](https://git-scm.com/downloads). Pick your system in the tabs below; the choice carries
+over to every page.
+
+## 1. Get the code and a clean environment
+
+<OsTabs
+  unix={String.raw`
+git clone https://github.com/atwine/afrinorm.git
+cd afrinorm
+python3 -m venv .venv
+source .venv/bin/activate
+`}
+  powershell={String.raw`
+git clone https://github.com/atwine/afrinorm.git
+cd afrinorm
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+`}
+  cmd={String.raw`
+git clone https://github.com/atwine/afrinorm.git
+cd afrinorm
+python -m venv .venv
+.venv\Scripts\activate.bat
+`}
+/>
+
+Your prompt now starts with `(.venv)`. Run this step's last line again whenever you open a new
+terminal.
+
+:::tip[PowerShell says running scripts is disabled]
+Use the Command Prompt tab instead. It does the same thing without changing any security
+setting.
+:::
+
+## 2. Install AfriNorm
+
+The same on every system, once the environment is active:
+
+<OsTabs
+  unix={String.raw`
+pip install -e ".[dev]"
+pytest
+`}
+  powershell={String.raw`
+pip install -e ".[dev]"
+pytest
+`}
+  cmd={String.raw`
+pip install -e ".[dev]"
+pytest
+`}
+/>
+
+`pytest` checks the install. It needs no GPU and no network.
+
+## Pick the right PyTorch
+
+- **Training on an NVIDIA GPU (Linux or Windows).** Install the CUDA build of `torch` for your
+  driver first, using the selector on [pytorch.org](https://pytorch.org/get-started/locally/),
+  then run step 2. The versions behind the published results are pinned in
+  `scripts/server_requirements_pin.txt`.
+- **Scoring only, no training.** A CPU-only `torch` is smaller and enough. On macOS the default
+  install is already CPU-only. On Linux and Windows:
+
+<OsTabs
+  unix={String.raw`
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -e ".[dev]"
+`}
+  powershell={String.raw`
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -e ".[dev]"
+`}
+  cmd={String.raw`
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -e ".[dev]"
+`}
+/>
+
+## Windows: one more setting
+
+Windows terminals don't use UTF-8 by default, so AfriNorm's scripts can crash or show garbled
+marks. Set this in each new terminal before running them:
+
+<OsTabs
+  unix={String.raw`
+# Not needed on macOS or Linux.
+`}
+  powershell={String.raw`
+$env:PYTHONUTF8 = "1"
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+`}
+  cmd={String.raw`
+set PYTHONUTF8=1
+chcp 65001 >nul
+`}
+/>
+
+Next: [train a model](../train/).

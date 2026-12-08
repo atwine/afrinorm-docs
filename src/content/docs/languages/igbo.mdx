@@ -1,0 +1,47 @@
+---
+title: Igbo diacritic restoration
+description: Restore missing tone marks and diacritics in Igbo text with AfriNorm. Diacritic error rate 0.0602 on the AfriADR benchmark.
+sidebar:
+  label: Igbo
+  order: 2
+---
+
+import OsTabs from '../../../components/OsTabs.astro';
+
+| | |
+|---|---|
+| Code | `ibo` |
+| Data | AfriADR, 6,998 training sentences |
+| Diacritic error rate | 0.0602 ± 0.0030 (five seeds) |
+| CER / diacritic F1 | 0.0139 / 0.929 |
+| Sanity-check rate | 0.000 |
+
+## Use it
+
+<OsTabs
+  unix={String.raw`
+python scripts/train_byt5.py --lang ibo --epochs 5
+afrinorm restore --lang ibo input.txt --checkpoint outputs/ibo/final
+`}
+  powershell={String.raw`
+$env:PYTHONUTF8 = "1"
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+python scripts\train_byt5.py --lang ibo --epochs 5
+afrinorm restore --lang ibo input.txt --checkpoint outputs\ibo\final
+`}
+  cmd={String.raw`
+set PYTHONUTF8=1
+chcp 65001 >nul
+python scripts\train_byt5.py --lang ibo --epochs 5
+afrinorm restore --lang ibo input.txt --checkpoint outputs\ibo\final
+`}
+/>
+
+New to the command line? [Install](../../get-started/install/) first, then follow
+[Train a model](../../get-started/train/).
+
+## Marks it restores
+
+Read from the Igbo training data rather than assumed: grave, acute, circumflex, tilde, macron, dot above, ring above, dot below. That is 8 combining marks.
+
+See all languages side by side on the [results page](../../reference/results/).

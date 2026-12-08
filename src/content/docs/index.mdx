@@ -1,0 +1,79 @@
+---
+title: AfriNorm · Diacritic restoration for African languages
+description: Open-source toolkit that restores missing diacritics (tone marks and accents) in Yorùbá, Igbo, Wolof, Fon, Ghomálá' and Ewe text, scores any restoration system, and lets you add your own language.
+template: splash
+hero:
+  title: Put the marks back in African-language text.
+  tagline: One open toolkit to restore diacritics, score any restoration system, and add a new language with a config file instead of a new model.
+  image:
+    html: |
+      <div class="afn-ba" aria-label="Example: typed Yorùbá text and the restored text">
+        <div class="afn-ba__row afn-ba__row--in">
+          <div class="afn-ba__label">Typed · Yorùbá</div>
+          <div class="afn-ba__text" lang="yo">Sugbon o daadaa</div>
+        </div>
+        <div class="afn-ba__row afn-ba__row--out">
+          <div class="afn-ba__label">With its marks</div>
+          <div class="afn-ba__text" lang="yo"><span class="afn-mark">Ṣù</span>gb<span class="afn-mark">ọ́</span>n <span class="afn-mark">ó</span> d<span class="afn-mark">á</span>ad<span class="afn-mark">á</span>a</div>
+          <div class="afn-ba__cmd">afrinorm restore --lang yor input.txt</div>
+        </div>
+      </div>
+  actions:
+    - text: Get started
+      link: get-started/install/
+      icon: right-arrow
+    - text: View on GitHub
+      link: https://github.com/atwine/afrinorm
+      icon: github
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Most African-language text online is typed without its diacritics, because standard keyboards
+make them hard to type. In these languages the marks carry meaning, so translation, speech and
+search tools all do worse on unmarked text. AfriNorm puts the marks back.
+
+## Choose your path
+
+<CardGrid>
+  <LinkCard title="New to this" description="What diacritics are, what AfriNorm does, your first restoration, and what can go wrong. Plain language." href="start-here/new-to-afrinorm/" />
+  <LinkCard title="Building on it" description="How the framework fits together, the design choices, and where a new language plugs in." href="start-here/how-it-works/" />
+  <LinkCard title="Researcher" description="Evaluation protocol, results against baselines, trial history, and how to cite the paper." href="start-here/for-researchers/" />
+</CardGrid>
+
+## What you can do
+
+<CardGrid>
+  <Card title="Restore text" icon="pencil">
+    Train a model in minutes to an hour on one GPU, then restore Yorùbá, Igbo, Wolof, Fon or
+    Ghomálá' text line by line. [Quickstart →](get-started/train/)
+  </Card>
+  <Card title="Score any system" icon="approve-check">
+    Diacritic error rate, CER, WER, BLEU, chrF and diacritic F1 for your model, a baseline or an
+    LLM, in one call. [Evaluation harness →](get-started/score/)
+  </Card>
+  <Card title="Add your language" icon="add-document">
+    A config file and a data loader. No new model code. Check first that your corpus carries
+    diacritics. [Language guide →](guides/add-a-language/)
+  </Card>
+</CardGrid>
+
+<div class="afn-scores not-content">
+  <span class="afn-scores__label">Diacritic error rate</span>
+  <span>Igbo <span class="afn-num">0.060</span></span>
+  <span>Wolof <span class="afn-num">0.087</span></span>
+  <span>Yorùbá <span class="afn-num">0.095</span></span>
+  <span>Fon <span class="afn-num">0.330</span></span>
+  <span>Ghomálá' <span class="afn-num">0.387</span></span>
+  <span>Ewe <span class="afn-num">0.645</span></span>
+</div>
+
+Lower is better. ByT5-small on the AfriADR test sets, mean of five seeds (Ewe: MAFAND-MT, three
+seeds). [All results →](reference/results/)
+
+<LinkCard
+  title="Status: research code, pre-release"
+  description="There is no published model yet, so you train one first. Pip and Hugging Face releases are planned. The accompanying paper is under review."
+  href="about/citing/"
+/>

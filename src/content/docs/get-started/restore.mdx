@@ -1,0 +1,57 @@
+---
+title: Restore diacritics in text
+description: Use the afrinorm command on macOS, Linux or Windows to restore missing tone marks and accents in a text file, one line at a time.
+sidebar:
+  label: Restore text
+  order: 3
+---
+
+import OsTabs from '../../../components/OsTabs.astro';
+
+Put one sentence per line in a UTF-8 text file, for example `input.txt`, then:
+
+<OsTabs
+  unix={String.raw`
+afrinorm restore --lang yor input.txt --checkpoint outputs/yor/final > restored.txt
+`}
+  powershell={String.raw`
+$env:PYTHONUTF8 = "1"
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+afrinorm restore --lang yor input.txt --checkpoint outputs\yor\final | Out-File -Encoding utf8 restored.txt
+`}
+  cmd={String.raw`
+set PYTHONUTF8=1
+chcp 65001 >nul
+afrinorm restore --lang yor input.txt --checkpoint outputs\yor\final > restored.txt
+`}
+/>
+
+Each input line comes out as one restored line, in the same order, in `restored.txt`. Leave out
+the last part (from `>` or `|`) to see the result on screen instead.
+
+An illustration of the kind of change it makes:
+
+| Typed | With marks |
+|---|---|
+| `Sugbon o daadaa` | `Ṣùgbọ́n ó dáadáa` |
+
+:::caution[Windows PowerShell]
+PowerShell reads program output in the console's old code page, so without the
+`[Console]::OutputEncoding` line the marks come out garbled, even with `PYTHONUTF8` set. And in
+Windows PowerShell 5, `>` saves files as UTF-16, which many tools can't read; that is why the tab
+uses `Out-File -Encoding utf8`.
+:::
+
+## Base letters never change
+
+The model can add, remove or change diacritic marks, but it cannot change a base letter you
+typed. If you typed `o`, the output has an `o` there, possibly with marks. This is called
+skeleton-preserving output. One side effect: tabs and no-break spaces come back as ordinary
+spaces.
+
+:::caution[No checkpoint, no useful output]
+Without `--checkpoint`, the command uses the untrained base model and prints a warning. Its
+output is not useful. [Train a model](../train/) first.
+:::
+
+See the [CLI reference](../../reference/cli/) for every option.

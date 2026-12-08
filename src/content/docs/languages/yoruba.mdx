@@ -1,0 +1,51 @@
+---
+title: Yorùbá diacritic restoration
+description: Restore missing tone marks and diacritics in Yorùbá text with AfriNorm. Diacritic error rate 0.0946 on the AfriADR benchmark.
+sidebar:
+  label: Yorùbá
+  order: 1
+---
+
+import OsTabs from '../../../components/OsTabs.astro';
+
+| | |
+|---|---|
+| Code | `yor` |
+| Data | AfriADR, 6,644 training sentences |
+| Diacritic error rate | 0.0946 ± 0.0014 (five seeds) |
+| CER / diacritic F1 | 0.0480 / 0.905 |
+| Sanity-check rate | 0.003 |
+
+## Use it
+
+<OsTabs
+  unix={String.raw`
+python scripts/train_byt5.py --lang yor --epochs 5
+afrinorm restore --lang yor input.txt --checkpoint outputs/yor/final
+`}
+  powershell={String.raw`
+$env:PYTHONUTF8 = "1"
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+python scripts\train_byt5.py --lang yor --epochs 5
+afrinorm restore --lang yor input.txt --checkpoint outputs\yor\final
+`}
+  cmd={String.raw`
+set PYTHONUTF8=1
+chcp 65001 >nul
+python scripts\train_byt5.py --lang yor --epochs 5
+afrinorm restore --lang yor input.txt --checkpoint outputs\yor\final
+`}
+/>
+
+New to the command line? [Install](../../get-started/install/) first, then follow
+[Train a model](../../get-started/train/).
+
+## Marks it restores
+
+Read from the Yorùbá training data rather than assumed: grave, acute, circumflex, tilde, breve, diaeresis, caron, dot below, cedilla, ogonek, vertical line below. That is 11 combining marks.
+
+## Notes
+
+Yorùbá writes high and low tone with accents and uses the underdot for ẹ, ọ and ṣ, so one letter can carry two marks (ọ́). A larger model, ByT5-base, lowered DER to 0.0890 (three seeds).
+
+See all languages side by side on the [results page](../../reference/results/).
